@@ -1,0 +1,4 @@
+{
+ "compilerOptions":{"module":"ESNext","target":"ES2023","moduleResolution":"Bundler","jsx":"react-jsx","strict":true,"noEmit":true,"skipLibCheck":true,"resolveJsonModule":true,"esModuleInterop":true,"types":["node","vite/client"]},
+ "include":["apps","packages","tests","*.ts"]
+}
