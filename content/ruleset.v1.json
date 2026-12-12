@@ -1,0 +1,239 @@
+{
+  "version": "1.0.0",
+  "players": {
+    "min": 2,
+    "max": 4
+  },
+  "rounds": 12,
+  "startingCash": 5000,
+  "lapBonus": 300,
+  "diceSides": 6,
+  "deadlinesSeconds": {
+    "ROLL": 30,
+    "PURCHASE": 20,
+    "MANAGE": 20
+  },
+  "metals": {
+    "GOLD": {
+      "initial": 250,
+      "min": 100,
+      "max": 600
+    },
+    "SILVER": {
+      "initial": 50,
+      "min": 20,
+      "max": 150
+    }
+  },
+  "maxTradeUnits": 100,
+  "maxPropertyLevel": 2,
+  "upgradeCostPercent": 50,
+  "categoryFeeBonusPercent": 20,
+  "forcedMetalSalePercent": 80,
+  "forcedPropertySalePercent": 60,
+  "tiles": [
+    {
+      "index": 0,
+      "type": "START",
+      "nameKey": "tile.0"
+    },
+    {
+      "index": 1,
+      "type": "PROPERTY",
+      "nameKey": "tile.1",
+      "category": "mining",
+      "price": 800,
+      "baseFee": 100,
+      "roundIncome": 80
+    },
+    {
+      "index": 2,
+      "type": "MARKET",
+      "nameKey": "tile.2"
+    },
+    {
+      "index": 3,
+      "type": "PROPERTY",
+      "nameKey": "tile.3",
+      "category": "mining",
+      "price": 600,
+      "baseFee": 80,
+      "roundIncome": 60
+    },
+    {
+      "index": 4,
+      "type": "TAX",
+      "nameKey": "tile.4",
+      "amount": 150
+    },
+    {
+      "index": 5,
+      "type": "PROPERTY",
+      "nameKey": "tile.5",
+      "category": "craft",
+      "price": 700,
+      "baseFee": 90,
+      "roundIncome": 0
+    },
+    {
+      "index": 6,
+      "type": "PROPERTY",
+      "nameKey": "tile.6",
+      "category": "commerce",
+      "price": 500,
+      "baseFee": 70,
+      "roundIncome": 0
+    },
+    {
+      "index": 7,
+      "type": "PROPERTY",
+      "nameKey": "tile.7",
+      "category": "craft",
+      "price": 900,
+      "baseFee": 120,
+      "roundIncome": 0
+    },
+    {
+      "index": 8,
+      "type": "EVENT",
+      "nameKey": "tile.8"
+    },
+    {
+      "index": 9,
+      "type": "PROPERTY",
+      "nameKey": "tile.9",
+      "category": "commerce",
+      "price": 650,
+      "baseFee": 85,
+      "roundIncome": 0
+    },
+    {
+      "index": 10,
+      "type": "REST",
+      "nameKey": "tile.10"
+    },
+    {
+      "index": 11,
+      "type": "PROPERTY",
+      "nameKey": "tile.11",
+      "category": "craft",
+      "price": 750,
+      "baseFee": 100,
+      "roundIncome": 0
+    },
+    {
+      "index": 12,
+      "type": "PROPERTY",
+      "nameKey": "tile.12",
+      "category": "commerce",
+      "price": 850,
+      "baseFee": 110,
+      "roundIncome": 0
+    },
+    {
+      "index": 13,
+      "type": "PROPERTY",
+      "nameKey": "tile.13",
+      "category": "finance",
+      "price": 950,
+      "baseFee": 125,
+      "roundIncome": 0
+    },
+    {
+      "index": 14,
+      "type": "EVENT",
+      "nameKey": "tile.14"
+    },
+    {
+      "index": 15,
+      "type": "TAX",
+      "nameKey": "tile.15",
+      "amount": 200
+    },
+    {
+      "index": 16,
+      "type": "PROPERTY",
+      "nameKey": "tile.16",
+      "category": "finance",
+      "price": 1000,
+      "baseFee": 140,
+      "roundIncome": 0
+    },
+    {
+      "index": 17,
+      "type": "PROPERTY",
+      "nameKey": "tile.17",
+      "category": "finance",
+      "price": 1100,
+      "baseFee": 150,
+      "roundIncome": 0
+    },
+    {
+      "index": 18,
+      "type": "EVENT",
+      "nameKey": "tile.18"
+    },
+    {
+      "index": 19,
+      "type": "PROPERTY",
+      "nameKey": "tile.19",
+      "category": "mining",
+      "price": 850,
+      "baseFee": 110,
+      "roundIncome": 90
+    }
+  ],
+  "eventDeck": [
+    {
+      "id": "gold_up",
+      "type": "PRICE",
+      "metal": "GOLD",
+      "deltaPercent": 15,
+      "messageKey": "event.gold_up"
+    },
+    {
+      "id": "gold_down",
+      "type": "PRICE",
+      "metal": "GOLD",
+      "deltaPercent": -15,
+      "messageKey": "event.gold_down"
+    },
+    {
+      "id": "silver_up",
+      "type": "PRICE",
+      "metal": "SILVER",
+      "deltaPercent": 15,
+      "messageKey": "event.silver_up"
+    },
+    {
+      "id": "silver_down",
+      "type": "PRICE",
+      "metal": "SILVER",
+      "deltaPercent": -15,
+      "messageKey": "event.silver_down"
+    },
+    {
+      "id": "grant_250",
+      "type": "GRANT",
+      "amount": 250,
+      "messageKey": "event.grant_250"
+    },
+    {
+      "id": "tax_200",
+      "type": "TAX",
+      "amount": 200,
+      "messageKey": "event.tax_200"
+    },
+    {
+      "id": "grant_150",
+      "type": "GRANT",
+      "amount": 150,
+      "messageKey": "event.grant_150"
+    },
+    {
+      "id": "quiet",
+      "type": "NONE",
+      "messageKey": "event.quiet"
+    }
+  ]
+}

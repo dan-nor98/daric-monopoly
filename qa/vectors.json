@@ -1,0 +1,134 @@
+{
+  "rulesetVersion": "1.0.0",
+  "vectors": [
+    {
+      "id": "cross",
+      "input": {
+        "position": 18,
+        "roll": 2,
+        "cash": 5000
+      },
+      "expected": {
+        "position": 0,
+        "cash": 5300
+      }
+    },
+    {
+      "id": "upgrade_combo",
+      "input": {
+        "tileIndex": 1,
+        "level": 2,
+        "hasCategory": true
+      },
+      "expected": {
+        "fee": 360,
+        "upgradeCost": 400,
+        "scoreValue": 1600,
+        "forcedSaleValue": 960
+      }
+    },
+    {
+      "id": "price_floor",
+      "input": {
+        "metal": "GOLD",
+        "price": 250,
+        "deltaPercent": 15
+      },
+      "expected": {
+        "price": 287
+      }
+    },
+    {
+      "id": "price_clamp",
+      "input": {
+        "metal": "GOLD",
+        "price": 590,
+        "deltaPercent": 15
+      },
+      "expected": {
+        "price": 600
+      }
+    },
+    {
+      "id": "silver_liquidation",
+      "input": {
+        "cash": 100,
+        "silver": 6,
+        "silverPrice": 50,
+        "gold": 0,
+        "due": 300
+      },
+      "expected": {
+        "cash": 0,
+        "silver": 1,
+        "paid": 300,
+        "eliminated": false
+      }
+    },
+    {
+      "id": "liquidate_property",
+      "input": {
+        "cash": 100,
+        "silver": 0,
+        "gold": 0,
+        "property": {
+          "tileIndex": 1,
+          "level": 0
+        },
+        "due": 550
+      },
+      "expected": {
+        "cash": 30,
+        "propertyOwner": null,
+        "paid": 550,
+        "eliminated": false
+      }
+    },
+    {
+      "id": "insolvency",
+      "input": {
+        "cash": 100,
+        "silver": 1,
+        "silverPrice": 50,
+        "gold": 0,
+        "due": 300,
+        "properties": []
+      },
+      "expected": {
+        "cash": 0,
+        "silver": 0,
+        "paid": 140,
+        "eliminated": true
+      }
+    },
+    {
+      "id": "mine_income",
+      "input": {
+        "tileIndex": 1,
+        "level": 2
+      },
+      "expected": {
+        "cashDelta": 240
+      }
+    },
+    {
+      "id": "score",
+      "input": {
+        "cash": 1000,
+        "gold": 2,
+        "goldPrice": 287,
+        "silver": 5,
+        "silverPrice": 50,
+        "properties": [
+          {
+            "tileIndex": 1,
+            "level": 1
+          }
+        ]
+      },
+      "expected": {
+        "netWorth": 3024
+      }
+    }
+  ]
+}

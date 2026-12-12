@@ -1,0 +1,53 @@
+#game{width:min(100vw,100dvh);height:auto;aspect-ratio:1;border-radius:0;background-size:100% 100%;background-position:center}
+header{display:none}
+#board{inset:0;width:100%;height:100%;overflow:hidden;filter:none;pointer-events:none}
+.space{pointer-events:visiblePainted}
+.space:hover .face,.space:focus .face{stroke:#007460;stroke-width:2;fill:#fffbd5}
+.space text{font-family:F;fill:#241504}
+.badge,.card,.seal,nav button,.label,.player,.active{background:none;box-shadow:none;border:0;border-radius:0}
+.badge{top:11.5%;width:20.9%;height:7.5%;font-size:1.55cqw;gap:0;line-height:1.45}
+#cash{left:3.3%;justify-content:space-evenly}#status{right:4.2%;font-size:1.8cqw;gap:.1cqw}
+#cash b{font-size:2cqw}#status small{font-size:1.36cqw}
+.coin{width:7.4cqw;border:.25cqw solid #f8c857}
+#left,#right{display:block;position:absolute;top:22.3%;width:17.2%;height:56.8%;padding:0;font:1.35cqw/1.6 F}
+#left{left:1.55%}#right{right:1.35%;width:17.4%}
+.label{font:2.43cqw/1.1 N;display:flex;align-items:center;justify-content:center;height:6.25cqw;margin:0;color:#fffbdf}
+.card img.hero{height:13.8cqw;aspect-ratio:auto;margin:.65cqw 0;border-radius:1cqw;object-position:center}
+.card .row{padding:.51cqw .15cqw;min-height:3.65cqw}
+#left .btn{position:absolute;top:46.5cqw;left:.3cqw;width:16.5cqw;height:4.35cqw;color:#fff4ce;font:2.14cqw/1 N;background:transparent;border:none;padding:0;margin:0;min-height:0}
+#left .foot{position:absolute;top:52cqw;width:100%;text-align:center;font-size:1.23cqw}
+.players{display:grid;grid-template-rows:repeat(4,7.88cqw);padding:0;gap:0;position:relative}
+.player{display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-start;gap:.62cqw;color:#2e1a0b;font:1.4cqw/1.5 F;padding:.28cqw;width:100%;margin:0;min-width:0;overflow:hidden}
+.player img{width:6.2cqw;height:6.2cqw;object-position:center 8%;border:.22cqw solid #bd8f3e;box-shadow:0 0 0 .14cqw #fff0aa;background:var(--seat)}
+.player span{flex:1;overflow:hidden;white-space:nowrap}.player strong{font-size:1.46cqw;overflow:hidden;text-overflow:ellipsis}
+.player:first-child{color:#fff4ce}
+.active strong:before{content:'◆';color:#ecae33;font-size:1cqw;margin-left:.28cqw}
+.player.active:not(:first-child){background:#b4d6a5a6;border-radius:1.35cqw}
+.second{display:block;margin:1.1cqw 0 0;padding:0}
+.second .label{height:5.7cqw;font-size:2.07cqw}
+.second .plain{font-size:1.33cqw;padding:.55cqw .25cqw}
+.second .plain:before{content:'◆';color:#048352;margin-left:.6cqw}
+.second .row{font-size:1.24cqw;flex-direction:column;gap:0}
+#notice{top:53%;width:31%;left:34.5%;padding:.4cqw .7cqw;font-size:1.27cqw}
+nav{display:block;inset:0;width:100%;pointer-events:none}
+nav button{position:absolute;width:9%;height:7.7%;bottom:4.3%;font:1.29cqw/1.5 F;pointer-events:auto;color:#351e0c}
+nav button:hover,.badge:hover,#left .btn:hover{filter:brightness(1.25);background:#fff8cc33;border-radius:1cqw}
+nav>button:nth-child(1){left:4%}nav>button:nth-child(2){left:13.6%}nav>button:nth-child(3){left:23.1%}nav>button:nth-child(5){left:66.3%}nav>button:nth-child(6){left:76.5%}nav>button:nth-child(7){left:86.5%}
+nav svg{width:3.8cqw;height:3.8cqw}
+.seal{position:absolute;left:38%;top:87.8%;width:22%;height:7.2%;padding:0;margin:0}
+#main{inset:0;background:none;color:#351e0c;font:3.4cqw/1 N;text-shadow:0 .2cqw #fff6cf;height:100%}
+#die{width:6.65cqw;height:6.65cqw;left:36%;right:auto;top:-6.85cqw;border-radius:1.2cqw;transform:rotate(-17deg);background:linear-gradient(130deg,#fff,#ffeae0);box-shadow:.6cqw .86cqw #bd9882,.9cqw 1cqw 1cqw #3c231877;font:6.3cqw/1 serif}
+#mobile{display:none}
+@media(max-width:760px),(max-height:580px){
+#mobile{display:grid;gap:7px;grid-template-columns:repeat(3,1fr);margin:10px auto 16px;width:min(96vw,600px);padding-bottom:env(safe-area-inset-bottom)}
+#mobile button{margin:0;padding:6px 2px;font-size:13px;border:2px solid #deb864;min-height:46px;border-radius:10px}
+#mobile .gold{color:#3f2813;background:linear-gradient(#fff4c2,#efbd5a)}
+#summary{grid-column:1/-1;color:#fff3c9;background:#053d31;padding:6px;border-radius:9px;text-align:center;font-size:14px}
+}
+#left .row{padding:.2cqw .15cqw;min-height:3.64cqw}
+#left>p{margin:1cqw 0;text-align:center;font-size:1.55cqw}
+#right .player img{background:radial-gradient(ellipse at 50% 20%,#fff5b4,var(--seat));object-fit:cover}
+#game{margin:auto}
+body{min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
+#game,#mobile{flex-shrink:0}
+@media(max-width:760px){#game{width:100vw}body{justify-content:flex-start}}

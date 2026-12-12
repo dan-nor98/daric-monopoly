@@ -1,0 +1,23 @@
+<!doctype html><html dir="rtl" lang="fa"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>داریک | بازی بازرگانی در سرزمین پارس</title>
+<style>@CSS@</style>
+<main id="game" aria-label="داریک">
+
+<button class="badge" id="cash"></button><button class="badge" id="status"></button>
+<svg id="board" viewBox="0 0 800 800" aria-label="صفحهٔ بازی"></svg>
+<aside id="left" class="card"></aside><aside id="right"></aside>
+<div id="notice" role="status"></div>
+<nav><button onclick="setup()"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 3v6M16 9v6M9 15v6"/></svg>تنظیمات</button><button onclick="help()"><svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4 3q-1 0-1 3m0 3h.1M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></svg>راهنما</button><button onclick="historyView()"><svg viewBox="0 0 24 24"><path d="M5 5v5h5M5 10a8 8 0 1 1 1 8m6-11v6l4 2"/></svg>تاریخچه</button><div class="seal"><div id="die"></div><button id="main" onclick="next()"></button></div><button onclick="exchange()"><svg viewBox="0 0 24 24"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg>معامله</button><button onclick="building()"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M6 10v11h12V10m-8 11v-7h4v7"/></svg>ساخت‌وساز</button><button onclick="holdings()"><svg viewBox="0 0 24 24"><path d="M2 8l10-6 10 6H2m3 3v7m5-7v7m4-7v7m5-7v7M2 21h20"/></svg>دفتر املاک</button></nav>
+</main>
+<div id="mobile"><div id="summary"></div>
+<button class="btn" onclick="holdings()">املاک</button>
+<button class="btn gold" id="primary" onclick="next()">تاس بریز</button>
+<button class="btn" onclick="allTiles()">خانه‌ها</button>
+<button class="btn" onclick="exchange()">معامله</button>
+<button class="btn" onclick="building()">ساخت‌وساز</button>
+<button class="btn" onclick="setup()">تنظیمات</button></div>
+<dialog><h2></h2><button id="close" aria-label="بستن">×</button><section></section></dialog>
+<script>
+const mini=@MINI@;
+const R=@RULES@, L=@LOCALE@, paintings=@ART@;
+@JS@</script></html>

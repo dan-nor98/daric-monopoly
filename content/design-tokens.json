@@ -1,0 +1,56 @@
+{
+  "color": {
+    "canvas": "#071D24",
+    "surface": "#FFF1CE",
+    "ink": "#071E24",
+    "muted": "#5E5039",
+    "gold": "#825418",
+    "goldSoft": "#F0C872",
+    "turquoise": "#075850",
+    "line": "#AB7735",
+    "danger": "#982F3A",
+    "success": "#276647",
+    "player": [
+      "#50DFBE",
+      "#5EA1F9",
+      "#EC6262",
+      "#FFB74C"
+    ],
+    "frame": "#092C2B",
+    "frameText": "#FFF3D7",
+    "goldAccent": "#FFDA8B",
+    "selected": "#D1EDE0",
+    "category": {
+      "mining": "#266379",
+      "craft": "#904467",
+      "commerce": "#2D6753",
+      "finance": "#8A4D21"
+    }
+  },
+  "radius": {
+    "small": 8,
+    "medium": 12,
+    "large": 20
+  },
+  "space": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32
+  ],
+  "font": {
+    "family": "Noto Sans Arabic, Tahoma, sans-serif",
+    "body": 14,
+    "small": 12,
+    "heading": 20,
+    "title": 28,
+    "display": "Noto Naskh Arabic, serif"
+  },
+  "motion": {
+    "shortMs": 150,
+    "diceMaxMs": 500
+  },
+  "touchMinPx": 44
+}

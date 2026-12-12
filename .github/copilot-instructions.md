@@ -1,0 +1,3 @@
+Follow root AGENTS.md. Implement only the assigned issue. Authoritative game rules: docs/02-game-rules.md + content/ruleset.v1.json; API: contracts/openapi.yaml. Strict TypeScript, server-authoritative game engine, atomic PostgreSQL transactions, Persian RTL UI, no real financial integration. Verify tests and report what actually ran. Do not add services or dependencies without justification. Never deploy production autonomously.
+
+Required phone-first SMS OTP verification follows docs/12-phone-verification.md. Use original local Persian SVGs per docs/13-svg-art-direction.md and assets/manifest.json. No raw phone or OTP in logs, game APIs, GitHub or analytics.

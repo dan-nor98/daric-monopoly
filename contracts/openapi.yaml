@@ -1,0 +1,1930 @@
+openapi: 3.1.0
+info:
+  title: Daric Bazaar API
+  version: 1.2.0
+servers:
+- url: /api/v1
+paths:
+  /auth/telegram:
+    post:
+      operationId: telegramAuth
+      security: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '400':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthRequest'
+  /me:
+    get:
+      operationId: getMe
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+        '400':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /rooms:
+    post:
+      operationId: createRoom
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomView'
+        '400':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - &id001
+        name: Idempotency-Key
+        in: header
+        required: true
+        schema: &id004
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRoom'
+      description: Requires completed onboarding; otherwise 403 ONBOARDING_REQUIRED.
+  /rooms/join:
+    post:
+      operationId: joinRoom
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomView'
+        '400':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JoinRoom'
+      description: Requires completed onboarding; otherwise 403 ONBOARDING_REQUIRED.
+  /rooms/{roomId}:
+    get:
+      operationId: getRoom
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomView'
+          headers:
+            ETag:
+              schema: &id002
+                type: string
+            X-Server-Time:
+              schema: &id003
+                type: string
+                format: date-time
+        '304':
+          description: Not modified
+          headers:
+            ETag:
+              schema: *id002
+            X-Server-Time:
+              schema: *id003
+        '400':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: roomId
+        required: true
+        schema: *id004
+        in: path
+      - &id005
+        name: If-None-Match
+        in: header
+        required: false
+        schema: *id002
+      description: Requires completed onboarding; otherwise 403 ONBOARDING_REQUIRED.
+  /rooms/{roomId}/ready:
+    post:
+      operationId: readyRoom
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomView'
+        '400':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: roomId
+        required: true
+        schema: *id004
+        in: path
+      - *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Ready'
+      description: Requires completed onboarding; otherwise 403 ONBOARDING_REQUIRED.
+  /rooms/{roomId}/start:
+    post:
+      operationId: startRoom
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomView'
+        '400':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: roomId
+        required: true
+        schema: *id004
+        in: path
+      - *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Versioned'
+      description: Requires completed onboarding; otherwise 403 ONBOARDING_REQUIRED.
+  /rooms/{roomId}/leave:
+    post:
+      operationId: leaveRoom
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomView'
+        '400':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: roomId
+        required: true
+        schema: *id004
+        in: path
+      - *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Versioned'
+      description: Requires completed onboarding; otherwise 403 ONBOARDING_REQUIRED.
+  /matches/{matchId}:
+    get:
+      operationId: getMatch
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MatchView'
+          headers:
+            ETag:
+              schema: *id002
+            X-Server-Time:
+              schema: *id003
+        '304':
+          description: Not modified
+          headers:
+            ETag:
+              schema: *id002
+            X-Server-Time:
+              schema: *id003
+        '400':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: matchId
+        required: true
+        schema: *id004
+        in: path
+      - *id005
+      description: Requires completed onboarding; otherwise 403 ONBOARDING_REQUIRED.
+  /matches/{matchId}/commands:
+    post:
+      operationId: command
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MatchView'
+        '400':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: matchId
+        required: true
+        schema: *id004
+        in: path
+      - *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Command'
+      description: Requires completed onboarding; otherwise 403 ONBOARDING_REQUIRED.
+  /matches/{matchId}/history:
+    get:
+      operationId: history
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/History'
+        '400':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: beforeSeq
+        in: query
+        schema: &id008
+          type: integer
+          minimum: 1
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 50
+      - name: matchId
+        required: true
+        schema: *id004
+        in: path
+      description: Requires completed onboarding; otherwise 403 ONBOARDING_REQUIRED.
+  /matches/{matchId}/rematch:
+    post:
+      operationId: rematch
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoomView'
+        '400':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: matchId
+        required: true
+        schema: *id004
+        in: path
+      - *id001
+      description: Requires completed onboarding; otherwise 403 ONBOARDING_REQUIRED.
+  /health/live:
+    get:
+      operationId: live
+      security: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+        '400':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /health/ready:
+    get:
+      operationId: ready
+      security: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+        '400':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /telegram/webhook:
+    post:
+      operationId: telegramWebhook
+      security: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookAck'
+        '400':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: X-Telegram-Bot-Api-Secret-Token
+        in: header
+        required: true
+        schema: *id002
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /onboarding:
+    get:
+      operationId: getOnboarding
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OnboardingStatus'
+        '400':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /onboarding/otp/request:
+    post:
+      operationId: requestOtp
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OnboardingStatus'
+        '400':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            Retry-After:
+              required: true
+              schema:
+                type: integer
+                minimum: 1
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OtpRequest'
+  /onboarding/otp/verify:
+    post:
+      operationId: verifyOtp
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OnboardingStatus'
+        '400':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          headers:
+            Retry-After:
+              required: true
+              schema:
+                type: integer
+                minimum: 1
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OtpVerify'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          enum:
+          - UNAUTHENTICATED
+          - FORBIDDEN
+          - NOT_FOUND
+          - INVALID_REQUEST
+          - STALE_VERSION
+          - IDEMPOTENCY_CONFLICT
+          - DEADLINE_EXPIRED
+          - WRONG_PHASE
+          - NOT_YOUR_TURN
+          - INSUFFICIENT_CASH
+          - INSUFFICIENT_METAL
+          - ROOM_FULL
+          - ROOM_CLOSED
+          - NOT_READY
+          - LIMIT_REACHED
+          - ACTION_USED
+          - INVALID_ASSET
+          - RATE_LIMITED
+          - SERVICE_UNAVAILABLE
+          - NEW_MATCHES_DISABLED
+          - INTERNAL_ERROR
+          - ONBOARDING_REQUIRED
+          - INVALID_PHONE
+          - OTP_INVALID
+          - OTP_EXPIRED
+          - OTP_SEND_PENDING
+          - SMS_UNAVAILABLE
+        messageKey: *id002
+        requestId: *id002
+        details:
+          type: object
+          additionalProperties: true
+      required:
+      - code
+      - messageKey
+      - requestId
+    Profile:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id004
+        displayName: *id002
+      required:
+      - id
+      - displayName
+    AuthRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        initData:
+          type: string
+          minLength: 1
+          maxLength: 12000
+      required:
+      - initData
+    AuthResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        token: *id002
+        expiresAt: *id003
+        player:
+          $ref: '#/components/schemas/Profile'
+      required:
+      - token
+      - expiresAt
+      - player
+    RoomMember:
+      type: object
+      additionalProperties: false
+      properties:
+        playerId: *id004
+        displayName: *id002
+        ready: &id007
+          type: boolean
+        joinedAt: *id003
+      required:
+      - playerId
+      - displayName
+      - ready
+      - joinedAt
+    RoomView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id004
+        status:
+          type: string
+          enum:
+          - LOBBY
+          - STARTED
+          - CANCELLED
+        version: &id006
+          type: integer
+          minimum: 0
+        ownerId: *id004
+        capacity:
+          type: integer
+          minimum: 2
+          maximum: 4
+        members:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoomMember'
+        inviteCode:
+          anyOf:
+          - *id002
+          - type: 'null'
+        matchId:
+          anyOf:
+          - *id004
+          - type: 'null'
+        serverTime: *id003
+        expiresAt: *id003
+      required:
+      - id
+      - status
+      - version
+      - ownerId
+      - capacity
+      - members
+      - inviteCode
+      - matchId
+      - serverTime
+      - expiresAt
+    CreateRoom:
+      type: object
+      additionalProperties: false
+      properties:
+        capacity:
+          type: integer
+          minimum: 2
+          maximum: 4
+      required:
+      - capacity
+    JoinRoom:
+      type: object
+      additionalProperties: false
+      properties:
+        inviteCode:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{22}$
+      required:
+      - inviteCode
+    Versioned:
+      type: object
+      additionalProperties: false
+      properties:
+        expectedVersion: *id006
+      required:
+      - expectedVersion
+    Ready:
+      type: object
+      additionalProperties: false
+      properties:
+        expectedVersion: *id006
+        ready: *id007
+      required:
+      - expectedVersion
+      - ready
+    PlayerView:
+      type: object
+      additionalProperties: false
+      properties:
+        playerId: *id004
+        displayName: *id002
+        seat: *id006
+        position:
+          type: integer
+          minimum: 0
+          maximum: 19
+        cash: *id006
+        gold: *id006
+        silver: *id006
+        eliminated: *id007
+      required:
+      - playerId
+      - displayName
+      - seat
+      - position
+      - cash
+      - gold
+      - silver
+      - eliminated
+    PropertyView:
+      type: object
+      additionalProperties: false
+      properties:
+        tileIndex: *id006
+        ownerId:
+          anyOf:
+          - *id004
+          - type: 'null'
+        level:
+          type: integer
+          minimum: 0
+          maximum: 2
+      required:
+      - tileIndex
+      - ownerId
+      - level
+    PublicEvent:
+      type: object
+      additionalProperties: false
+      properties:
+        seq: *id008
+        type: *id002
+        actorId:
+          anyOf:
+          - *id004
+          - type: 'null'
+        messageKey: *id002
+        data:
+          type: object
+          additionalProperties: true
+        createdAt: *id003
+      required:
+      - seq
+      - type
+      - actorId
+      - messageKey
+      - data
+      - createdAt
+    Standing:
+      type: object
+      additionalProperties: false
+      properties:
+        playerId: *id004
+        rank: *id008
+        cash: *id006
+        goldValue: *id006
+        silverValue: *id006
+        propertyValue: *id006
+        netWorth: *id006
+        eliminated: *id007
+      required:
+      - playerId
+      - rank
+      - cash
+      - goldValue
+      - silverValue
+      - propertyValue
+      - netWorth
+      - eliminated
+    Result:
+      type: object
+      additionalProperties: false
+      properties:
+        winnerId:
+          anyOf:
+          - *id004
+          - type: 'null'
+        reason:
+          type: string
+          enum:
+          - ROUND_LIMIT
+          - LAST_SURVIVOR
+          - INTEGRITY_FAILURE
+          - OPERATOR_CANCELLED
+        standings:
+          type: array
+          items:
+            $ref: '#/components/schemas/Standing'
+        finishedAt: *id003
+      required:
+      - winnerId
+      - reason
+      - standings
+      - finishedAt
+    MatchView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id004
+        version: *id006
+        rulesetVersion: *id002
+        rulesetHash: *id002
+        status:
+          type: string
+          enum:
+          - ACTIVE
+          - FINISHED
+          - CANCELLED
+        phase:
+          anyOf:
+          - type: string
+            enum:
+            - ROLL
+            - PURCHASE
+            - MANAGE
+          - type: 'null'
+        round: *id008
+        currentSeat:
+          anyOf:
+          - *id006
+          - type: 'null'
+        deadline:
+          anyOf:
+          - *id003
+          - type: 'null'
+        serverTime: *id003
+        goldPrice: *id008
+        silverPrice: *id008
+        players:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlayerView'
+        properties:
+          type: array
+          items:
+            $ref: '#/components/schemas/PropertyView'
+        turn:
+          type: object
+          additionalProperties: false
+          properties:
+            traded: *id007
+            upgraded: *id007
+            offeredTile:
+              anyOf:
+              - *id006
+              - type: 'null'
+            lastRoll:
+              anyOf:
+              - type: integer
+                minimum: 1
+                maximum: 6
+              - type: 'null'
+          required:
+          - traded
+          - upgraded
+          - offeredTile
+          - lastRoll
+        allowedActions:
+          type: array
+          items:
+            type: string
+            enum:
+            - ROLL
+            - BUY_PROPERTY
+            - PASS_PROPERTY
+            - TRADE_METAL
+            - UPGRADE
+            - END_TURN
+        recentEvents:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicEvent'
+        result:
+          anyOf:
+          - $ref: '#/components/schemas/Result'
+          - type: 'null'
+      required:
+      - id
+      - version
+      - rulesetVersion
+      - rulesetHash
+      - status
+      - phase
+      - round
+      - currentSeat
+      - deadline
+      - serverTime
+      - goldPrice
+      - silverPrice
+      - players
+      - properties
+      - turn
+      - allowedActions
+      - recentEvents
+      - result
+    Command:
+      oneOf:
+      - type: object
+        additionalProperties: false
+        properties:
+          type:
+            const: ROLL
+          expectedVersion: *id006
+        required:
+        - type
+        - expectedVersion
+      - type: object
+        additionalProperties: false
+        properties:
+          type:
+            const: BUY_PROPERTY
+          expectedVersion: *id006
+        required:
+        - type
+        - expectedVersion
+      - type: object
+        additionalProperties: false
+        properties:
+          type:
+            const: PASS_PROPERTY
+          expectedVersion: *id006
+        required:
+        - type
+        - expectedVersion
+      - type: object
+        additionalProperties: false
+        properties:
+          type:
+            const: TRADE_METAL
+          expectedVersion: *id006
+          metal:
+            type: string
+            enum:
+            - GOLD
+            - SILVER
+          side:
+            type: string
+            enum:
+            - BUY
+            - SELL
+          units:
+            type: integer
+            minimum: 1
+            maximum: 100
+        required:
+        - type
+        - expectedVersion
+        - metal
+        - side
+        - units
+      - type: object
+        additionalProperties: false
+        properties:
+          type:
+            const: UPGRADE
+          expectedVersion: *id006
+          tileIndex:
+            type: integer
+            minimum: 0
+            maximum: 19
+        required:
+        - type
+        - expectedVersion
+        - tileIndex
+      - type: object
+        additionalProperties: false
+        properties:
+          type:
+            const: END_TURN
+          expectedVersion: *id006
+        required:
+        - type
+        - expectedVersion
+    Me:
+      type: object
+      additionalProperties: false
+      properties:
+        player:
+          $ref: '#/components/schemas/Profile'
+        rooms:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoomView'
+        activeMatches:
+          type: array
+          items:
+            $ref: '#/components/schemas/MatchView'
+        recentMatches:
+          type: array
+          items:
+            $ref: '#/components/schemas/MatchView'
+      required:
+      - player
+      - rooms
+      - activeMatches
+      - recentMatches
+    History:
+      type: object
+      additionalProperties: false
+      properties:
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicEvent'
+        nextBeforeSeq:
+          anyOf:
+          - *id008
+          - type: 'null'
+      required:
+      - events
+      - nextBeforeSeq
+    Health:
+      type: object
+      additionalProperties: false
+      properties:
+        status:
+          type: string
+          enum:
+          - ok
+          - unavailable
+      required:
+      - status
+    WebhookAck:
+      type: object
+      additionalProperties: false
+      properties:
+        ok: *id007
+      required:
+      - ok
+    OnboardingStatus:
+      type: object
+      additionalProperties: false
+      properties:
+        stage:
+          type: string
+          enum:
+          - NEED_PHONE
+          - AWAITING_OTP
+          - COMPLETE
+        verified:
+          type: boolean
+        challengeId: &id010
+          type: string
+          format: uuid
+        maskedPhone:
+          type: string
+        expiresAt: &id009
+          type: string
+          format: date-time
+        resendAvailableAt: *id009
+      required:
+      - stage
+      - verified
+      allOf:
+      - if:
+          properties:
+            stage:
+              const: AWAITING_OTP
+        then:
+          required:
+          - challengeId
+          - maskedPhone
+          - expiresAt
+          - resendAvailableAt
+      - if:
+          properties:
+            stage:
+              const: COMPLETE
+        then:
+          properties:
+            verified:
+              const: true
+        else:
+          properties:
+            verified:
+              const: false
+    OtpRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        phone:
+          type: string
+          minLength: 10
+          maxLength: 32
+        requestId: *id010
+      required:
+      - phone
+      - requestId
+    OtpVerify:
+      type: object
+      additionalProperties: false
+      properties:
+        challengeId: *id010
+        code:
+          type: string
+          pattern: ^[0-9]{6}$
+      required:
+      - challengeId
+      - code
